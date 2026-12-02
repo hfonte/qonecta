@@ -34,13 +34,13 @@ jobs:
           BODY=$(echo "$DATA" | jq -r '.body // ""')
           TITLE="[Upstream] Nova versão disponível: $TAG"
 
-          EXISTING=$(gh issue list --state all --search "$TAG in:title" --json number --jq 'length')
+          EXISTING=$(gh issue list -R "${{ github.repository }}" --state all --search "$TAG in:title" --json number --jq 'length')
           if [ "$EXISTING" -gt 0 ]; then
             echo "Já existe issue para $TAG."
             exit 0
           fi
 
-          gh issue create \
+          gh issue create -R "${{ github.repository }}" \
             --title "$TITLE" \
             --body "Saiu uma nova versão no repositório original (**CharlysEV/qonecta**): **$TAG**\n\nLink: $URL\n\n### Notas da versão:\n$BODY\n\n---\n*Este workflow apenas avisa. Analisa primeiro com o assistente antes de fazer merge e publicar nova release.*"
 
@@ -86,7 +86,7 @@ jobs:
           KEYSTORE_B64: ${{ secrets.QONECTA_KEYSTORE_B64 }}
           KEYSTORE_PASS: ${{ secrets.QONECTA_KEYSTORE_PASS }}
         run: |
-          echo "$KEYSTORE_B64" | base64 -d > /tmp/signing.p12
+          printf '%s' "$KEYSTORE_B64" | tr -d '[:space:]' | base64 -d > /tmp/signing.p12
           UNSIGNED=$(ls app/build/outputs/apk/github/release/*.apk | head -1)
           BUILD_TOOLS=$(ls -d "$ANDROID_HOME/build-tools/"* | sort -V | tail -1)
           "$BUILD_TOOLS/zipalign" -f -p 4 "$UNSIGNED" /tmp/aligned.apk
