@@ -859,6 +859,19 @@ final class PhoneRoute {
         MaterialButton go = M3.button(act, Str.get(stops ? R.string.hql_plan_go : R.string.hql_go), false);
         go.setOnClickListener(v -> NavApps.goWithStops(act, p, charge));
         actions.addView(go, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        if (dest != null && !Double.isNaN(dest.lat) && !Double.isNaN(dest.lon)) {
+            MaterialButton sendCar = M3.button(act, Str.get(R.string.hql_mate_send_car_gps), false);
+            sendCar.setOnClickListener(v -> {
+                String addr = (dest.detail != null && !dest.detail.isEmpty()) ? dest.detail : p.destination;
+                act.startActivity(new android.content.Intent(act, CarControlActivity.class)
+                        .putExtra(CarControlActivity.EXTRA_WHAT, "destination")
+                        .putExtra(CarControlActivity.EXTRA_DEST_NAME, dest.name != null ? dest.name : p.destination)
+                        .putExtra(CarControlActivity.EXTRA_DEST_ADDRESS, addr)
+                        .putExtra(CarControlActivity.EXTRA_DEST_LAT, dest.lat)
+                        .putExtra(CarControlActivity.EXTRA_DEST_LON, dest.lon));
+            });
+            actions.addView(sendCar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
         in.addView(actions);
         card.addView(in);
         resultBody.addView(spaced(card));

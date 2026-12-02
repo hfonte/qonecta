@@ -221,4 +221,16 @@
         <item name="android:paddingBottom">2dp</item>
         <item name="android:textColor">@color/hql_accent</item>
     </style>
+
+    <style name="HqlDashcamButton" parent="@android:style/Widget.Material.Button">
+        <item name="android:textColor">#E7F6F5</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:backgroundTint">#263740</item>
+        <item name="android:minHeight">45dp</item>
+    </style>
+
+    <style name="HqlDashcamAction" parent="HqlDashcamButton">
+        <item name="android:backgroundTint">#147D77</item>
+        <item name="android:textColor">#FFFFFF</item>
+    </style>
 </resources>

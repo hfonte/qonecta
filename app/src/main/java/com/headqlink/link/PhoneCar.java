@@ -418,6 +418,33 @@ final class PhoneCar {
         LinearLayout box = new LinearLayout(act);
         box.setOrientation(LinearLayout.VERTICAL);
         box.addView(ordersRow.view());
+        // Botões extra (LeapMotor Mate): Preparar carro, Vidros, Cortina e Bancos/Volante.
+        GridLayout extra = new GridLayout(act);
+        extra.setColumnCount(2);
+        extra.setPadding(0, dp(4), 0, dp(4));
+        int[] extraLabels = {
+                R.string.hql_mate_btn_prepare,
+                R.string.hql_mate_btn_windows,
+                R.string.hql_mate_btn_sunshade,
+                R.string.hql_mate_btn_comfort
+        };
+        String[] extraActions = {"prepare", "windows", "sunshade", "comfort"};
+        for (int i = 0; i < extraActions.length; i++) {
+            MaterialButton eb = new MaterialButton(act, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
+            eb.setText(Str.get(extraLabels[i]));
+            eb.setTextColor(on ? PhoneCharts.TEXT : PhoneCharts.FAINT);
+            eb.setStrokeColor(ColorStateList.valueOf(on ? 0xFF2A3A4C : 0xFF1C2631));
+            eb.setBackgroundTintList(ColorStateList.valueOf(on ? 0xFF16202B : 0xFF111821));
+            eb.setTextSize(12);
+            String action = extraActions[i];
+            eb.setOnClickListener(v -> order(action));
+            GridLayout.LayoutParams glp = new GridLayout.LayoutParams();
+            glp.width = 0;
+            glp.columnSpec = GridLayout.spec(i % 2, 1f);
+            glp.setMargins(dp(4), dp(2), dp(4), dp(2));
+            extra.addView(eb, glp);
+        }
+        box.addView(extra);
         if (!on) {
             TextView hint = text(Str.get(R.string.hql_cw_off), com.google.android.material.R.style.TextAppearance_Material3_BodySmall,
                     PhoneCharts.WARN);

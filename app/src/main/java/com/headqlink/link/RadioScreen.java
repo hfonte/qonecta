@@ -280,14 +280,14 @@ final class RadioScreen implements CarScreen {
         return pickCountry(system == null ? null : system.getCountry(), Locale.getDefault().getCountry(), Country.current(c));
     }
 
-    /** Puro: el primero que sea un código de país de dos letras (en mayúsculas); si ninguno, España. */
+    /** Puro: el primero que sea un código de país de dos letras (en mayúsculas); si ninguno, Portugal. */
     static String pickCountry(String... candidates) {
         for (String s : candidates) {
             if (s != null && s.length() == 2 && Character.isLetter(s.charAt(0)) && Character.isLetter(s.charAt(1))) {
                 return s.toUpperCase(Locale.US);
             }
         }
-        return "ES";
+        return "PT";
     }
 
     /** Puro: la bandera (emoji) de un código de país de dos letras. */

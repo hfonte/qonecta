@@ -67,9 +67,11 @@ final class WebScreen implements CarScreen {
 
     static final String[][] DEFAULT_SHORTCUTS = {
             {"YouTube", "https://m.youtube.com"},
-            {"Google", "https://www.google.com"},
-            {"Wikipedia", "https://es.wikipedia.org"},
-            {"Twitch", "https://m.twitch.tv"},
+            {"Vodafone TV", "https://tv.vodafone.pt"},
+            {"Prime Video", "https://www.primevideo.com"},
+            {"Disney+", "https://www.disneyplus.com"},
+            {"Netflix", "https://www.netflix.com"},
+            {"RTP Play", "https://www.rtp.pt/play/direto"},
     };
     private static final String PREFS = "hql_web";
     private static final int MAX_RECENT = 12;

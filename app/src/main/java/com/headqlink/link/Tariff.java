@@ -18,10 +18,10 @@ final class Tariff {
     static final int PEAK = 2;
 
     /**
-     * Los tramos de la 2.0TD española en laborables, una cifra por hora (0 valle, 1 llano, 2 punta): valle de 0 a 8,
-     * llano de 8 a 10, de 14 a 18 y de 22 a 24, punta de 10 a 14 y de 18 a 22.
+     * Os períodos da Tarifa Tri-Horária de Portugal (ERSE / E-Redes) em dias úteis (0 vazio, 1 cheias, 2 ponta):
+     * Vazio das 00h às 07h e das 22h às 24h; Cheias das 07h às 09h e das 12h às 19h; Ponta das 09h às 12h e das 19h às 22h.
      */
-    static final String DEFAULT_HOURS = "000000001122221111222211";
+    static final String DEFAULT_HOURS = "000000011222111111122200";
     /** Precios de serie por kWh (valle, llano, punta), en euros. */
     static final double[] DEFAULT_PRICES_EUR = {0.10, 0.15, 0.22};
 

@@ -751,12 +751,12 @@ public class HomeActivity extends Activity implements LinkState.Listener {
         // Ajustes (SettingsActivity): todo lo que se elige, en una pantalla por secciones.
         col.addView(menuRow(sheet, 19, Str.get(R.string.hql_settings), R.drawable.hql_ln_gear));
         col.addView(menuRow(sheet, 11, Str.get(R.string.hql_sim_menu), R.drawable.hql_ic_aa));
-        int[][] coche = {{7, R.string.hql_req_title}, {10, R.string.hql_cloud_menu},
+        int[][] coche = {{7, R.string.hql_req_title}, {10, R.string.hql_cloud_menu}, {24, R.string.hql_dashcam_menu},
                 {15, MapsNavListener.granted(this) ? R.string.hql_maps_read_on : R.string.hql_maps_read}};
         menuGroup(sheet, col, 1, Str.get(R.string.hql_menu_car), R.drawable.hql_ic_gauges, coche);
         if (ext) {
-            menuGroup(sheet, col, 2, Str.get(R.string.hql_menu_content), R.drawable.hql_ic_tv,
-                    new int[][]{{2, R.string.hql_tv_list}, {3, R.string.hql_radio_list}, {23, R.string.hql_radio_favs},
+            menuGroup(sheet, col, 2, Str.get(R.string.hql_menu_content), R.drawable.hql_ic_radio,
+                    new int[][]{{3, R.string.hql_radio_list}, {23, R.string.hql_radio_favs},
                             {12, R.string.hql_web_bookmarks}, {16, R.string.hql_ha_menu}, {20, R.string.hql_video_folder}, {22, R.string.hql_companion_menu}});
             // Una sola carpeta para todas las consolas: cada emulador coge sus archivos.
             menuGroup(sheet, col, 3, Str.get(R.string.hql_games), R.drawable.hql_ic_games, new int[][]{{14, R.string.hql_nes_folder}});
@@ -907,6 +907,9 @@ public class HomeActivity extends Activity implements LinkState.Listener {
                 break;
             case 10:
                 startActivity(new Intent(this, CarCloudActivity.class));
+                break;
+            case 24:
+                startActivity(new Intent(this, DashcamActivity.class));
                 break;
             case 12:
                 showBookmarks();
