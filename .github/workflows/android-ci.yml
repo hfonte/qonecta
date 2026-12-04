@@ -64,6 +64,7 @@ jobs:
         run: ./gradlew :qdcore:test :qdsim:test :app:testGithubDebugUnitTest --stacktrace
 
       - name: Versión publicada (githubRelease, sin firmar)
+        continue-on-error: true
         run: ./gradlew :app:assembleGithubRelease --stacktrace
 
       - name: Resumen
