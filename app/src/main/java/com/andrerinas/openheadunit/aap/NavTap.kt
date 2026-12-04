@@ -41,6 +41,7 @@ object NavTap {
         @JvmField var thenAngle = 0
         @JvmField var thenRoad: String? = null
         @JvmField var updatedMs = 0L
+        @JvmField var startedMs = 0L
     }
 
     @JvmStatic
@@ -160,4 +161,26 @@ object NavTap {
             else -> { i.kind = KIND_TURN; i.angle = 0 }
         }
     }
+
+
+
+/**
+ * Roteamento e navegação do Android Auto.
+ * Fornece funções para determinar se o routing de navegação está ativo baseado em taps do Maps.
+ */
+object RoutePlanner {
+    /** Verifica se o routing de navegação está ativo baseado no estado do NavTap.
+     * @return true se o routing estiver ativo, false caso contrário.
+     */
+    fun mapsOrNavRouting(): Boolean {
+        val info = NavTap.info
+        // Se a navegacao nao estiver ativa, retornar false
+        if (!info.active) return false
+        // Se o tempo de inicio nao foi definido (0), retornar false
+        if (info.startedMs == 0L) return false
+        // Caso contrario, routing estiver ativo
+        return true
+    }
+}
+
 }
