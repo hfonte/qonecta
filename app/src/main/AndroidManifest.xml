@@ -804,6 +804,15 @@
             android:theme="@style/Theme.HeadQLink"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- headqlink: visor offline da dashcam 360° do Leapmotor C10 (LeapCamC10, MIT) -->
+        <activity
+            android:name="com.headqlink.link.DashcamActivity"
+            android:exported="false"
+            android:label="@string/hql_dashcam_menu"
+            android:screenOrientation="unspecified"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:theme="@style/Theme.HeadQLink" />
+
         <activity
             android:name="com.headqlink.link.TripMapActivity"
             android:exported="false"

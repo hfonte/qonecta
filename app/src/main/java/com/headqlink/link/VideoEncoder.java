@@ -60,7 +60,7 @@ final class VideoEncoder {
         /** Sin "repetir el último frame" (KEY_REPEAT_PREVIOUS_FRAME_AFTER). */
         boolean noRepeat;
         /** Velocidad de operación al máximo (relojes del codificador altos siempre). */
-        boolean maxClocks;
+        boolean maxClocks = false; // desativado por padrão para evitar aquecimento (bug Redmi Note 14 Pro+)
         /** > 0 (Android 12+): QP mínimo de los I-frames al configurar (KEY_VIDEO_QP_I_MIN); 0 = el del encoder. */
         int qpIMin;
         /** QP máximo de los I-frames (con qpIMin). */
@@ -619,7 +619,8 @@ final class VideoEncoder {
     }
 
     private void drainLoop() {
-        LowLatency.boostCurrentThread();
+        // Não boostar a thread: evita manter a CPU em alta frequência (bug aquecimento Redmi)
+        Thread.currentThread().setPriority(Thread.NORM_PRIORITY);
         MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
         while (running) {
             int idx;

@@ -1142,7 +1142,7 @@ final class Config {
     static final String MAPS_PLANNER = "maps_planner";
 
     boolean mapsPlanner() {
-        return sp.getBoolean(MAPS_PLANNER, false);
+        return sp.getBoolean(MAPS_PLANNER, true);
     }
 
     /** Última ruta de Maps contestada en la pregunta del planificador: «longitud,ms de pared». */
@@ -1251,13 +1251,12 @@ final class Config {
 
     /** Botones del panel que se ven, en su orden (entre «Auto», fijo arriba, y «Ajustes», fijo abajo). */
     static final String PANEL_BUTTONS = "panel_buttons";
-    static final String[] PANEL_BUTTONS_ALL = {"car", "photos", "videos", "web", "tv", "radio", "games", "home", "guide", "karaoke",
+    static final String[] PANEL_BUTTONS_ALL = {"car", "photos", "videos", "web", "radio", "games", "home", "guide", "karaoke",
             "companion"};
     /**
-     * Los de serie: todos menos la guía del camino, el karaoke y el compañero de voz, que solo salen si el usuario los
-     * enciende (Ajustes › Botones del panel).
+     * Los de serie: navegador EV/coche, fotos, vídeos, web, rádio e jogos (sem TV por URL).
      */
-    static final String[] PANEL_BUTTONS_DEFAULT = {"car", "photos", "videos", "web", "tv", "radio", "games", "home"};
+    static final String[] PANEL_BUTTONS_DEFAULT = {"car", "photos", "videos", "web", "radio", "games", "home"};
 
     /**
      * Los botones del panel. «Casa» (Home Assistant) solo si está configurada; y la primera vez que lo está aparece sola

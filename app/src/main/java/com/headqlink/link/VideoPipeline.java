@@ -225,9 +225,17 @@ final class VideoPipeline {
     }
 
     private void start(Boolean carDark) throws IOException {
+        // Padrão: 30 fps para evitar aquecimento (bug Redmi Note 14 Pro+).
+        // O coche pode pedir mais via VIDEO_ARGS, mas o tope sera aplicado por applyFpsCap.
         fpsCap = plan.fps;
         thermalFpsCap = plan.fps;
         linkFpsCap = plan.fps;
+        // Garantir tope maximo de 30 fps se nao for conducao por cable (AA mode false).
+        if (!cfg.isAa(cfg.mode())) {
+            fpsCap = Math.min(fpsCap, 30);
+            thermalFpsCap = Math.min(thermalFpsCap, 30);
+            linkFpsCap = Math.min(linkFpsCap, 30);
+        }
         thermalMode = cfg.thermalMode();
         int gateKb = cfg.getInt(Config.GATE_OUTQ_KB);
         gateOutq = gateKb > 0 ? gateKb * 1024 : gateOutqFor(plan.car.argsFps);
@@ -832,7 +840,8 @@ final class VideoPipeline {
         // Variante de pruebas: el tope de Claude (LabControl), si lo hay.
         if (LabControl.fpsCap > 0) fps = Math.min(fps, LabControl.fpsCap);
         if (!gated) {
-            fpsCap = vp != null ? vp.fps : plan.fps;
+            // Mesmo sem gated, aplicar tope termosico/LinkRateController
+            fpsCap = vp != null ? Math.min(vp.fps, 30) : Math.min(plan.fps, 30);
             return;
         }
         if (fps == fpsCap) return;

@@ -60,6 +60,11 @@ final class ChargerFilter {
         NETWORKS.put("plenoil", new String[]{"Plenoil", "plenoil"});
         NETWORKS.put("acciona", new String[]{"Acciona", "acciona"});
         NETWORKS.put("edp", new String[]{"EDP", "edp"});
+        NETWORKS.put("prio", new String[]{"Prio.E", "prio"});
+        NETWORKS.put("continente", new String[]{"Continente", "continente", "plug charge"});
+        NETWORKS.put("klc", new String[]{"KLC", "klc"});
+        NETWORKS.put("mobiletric", new String[]{"Mobiletric", "mobiletric"});
+        NETWORKS.put("helexia", new String[]{"Helexia", "helexia"});
         NETWORKS.put("instavolt", new String[]{"InstaVolt", "instavolt"});
         // Alemania y alrededores (27-10, pedido en el foro LPMFF): las de más cargadores rápidos del registro de la
         // Bundesnetzagentur (EnBW sola tiene ~2000 sitios) y las grandes de Austria, Suiza, Francia e Italia.
@@ -95,11 +100,6 @@ final class ChargerFilter {
         NETWORKS.put("aviavolt", new String[]{"AVIA VOLT", "avia volt"});
         NETWORKS.put("iwb", new String[]{"IWB", "iwb"});
         NETWORKS.put("ewz", new String[]{"ewz", "ewz", "elektrizitatswerk der stadt zurich"});
-        NETWORKS.put("prio", new String[]{"Prio.E", "prio"});
-        NETWORKS.put("continente", new String[]{"Continente", "continente", "plug charge"});
-        NETWORKS.put("klc", new String[]{"KLC", "klc"});
-        NETWORKS.put("mobiletric", new String[]{"Mobiletric", "mobiletric"});
-        NETWORKS.put("helexia", new String[]{"Helexia", "helexia"});
     }
 
     private ChargerFilter() {
@@ -217,6 +217,11 @@ final class ChargerFilter {
         BADGES.put("plenoil", new Object[]{0xFF1E9E3E, "PL", 0});
         BADGES.put("acciona", new Object[]{0xFFE2001A, "AC", 0});
         BADGES.put("edp", new Object[]{0xFFE32119, "EDP", 0});
+        BADGES.put("prio", new Object[]{0xFF0069B4, "PE", 0});
+        BADGES.put("continente", new Object[]{0xFFE20074, "PC", 0});
+        BADGES.put("klc", new Object[]{0xFF009FE3, "KLC", 0});
+        BADGES.put("mobiletric", new Object[]{0xFF2E7D32, "MB", 0});
+        BADGES.put("helexia", new Object[]{0xFFFFD500, "HE", 1});
         BADGES.put("instavolt", new Object[]{0xFF00A0DF, "IV", 0});
         BADGES.put("enbw", new Object[]{0xFF1E50A0, "EB", 0});
         BADGES.put("ewego", new Object[]{0xFF00A0DC, "EG", 0});
@@ -248,11 +253,6 @@ final class ChargerFilter {
         BADGES.put("aviavolt", new Object[]{0xFFE2001A, "AV", 0});
         BADGES.put("iwb", new Object[]{0xFF00965E, "IWB", 0});
         BADGES.put("ewz", new Object[]{0xFF0073B9, "EWZ", 0});
-        BADGES.put("prio", new Object[]{0xFF0069B4, "PE", 0});
-        BADGES.put("continente", new Object[]{0xFFE20074, "PC", 0});
-        BADGES.put("klc", new Object[]{0xFF009FE3, "KLC", 0});
-        BADGES.put("mobiletric", new Object[]{0xFF2E7D32, "MB", 0});
-        BADGES.put("helexia", new Object[]{0xFFFFD500, "HE", 1});
     }
 
     /**
@@ -392,6 +392,11 @@ final class ChargerFilter {
         COUNTRIES.put("plenoil", new String[]{"es"});
         COUNTRIES.put("acciona", new String[]{"es"});
         COUNTRIES.put("edp", new String[]{"pt", "es"});
+        COUNTRIES.put("prio", new String[]{"pt"});
+        COUNTRIES.put("continente", new String[]{"pt"});
+        COUNTRIES.put("klc", new String[]{"pt"});
+        COUNTRIES.put("mobiletric", new String[]{"pt"});
+        COUNTRIES.put("helexia", new String[]{"pt"});
         COUNTRIES.put("instavolt", new String[]{"gb", "es", "ie"});
         COUNTRIES.put("enbw", new String[]{"de", "at", "ch"});
         COUNTRIES.put("ewego", new String[]{"de"});
@@ -417,10 +422,6 @@ final class ChargerFilter {
         for (String k : new String[]{"energie360", "mcharge", "move", "ecarup", "swisscharge", "powerup", "eponet", "aviavolt",
                 "iwb", "ewz"}) {
             COUNTRIES.put(k, ch);
-        }
-        String[] pt = {"pt"};
-        for (String k : new String[]{"prio", "continente", "klc", "mobiletric", "helexia"}) {
-            COUNTRIES.put(k, pt);
         }
     }
 

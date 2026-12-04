@@ -95,9 +95,20 @@ final class LeapApi {
      * de leapmotor-mate y leapmotor-ha (MIT). Sin probar aún en el coche; el que no la tiene contesta «No such permission».
      */
     static final String CMD_BATTERY_HEAT = "160";
+    /** Comandos extra portados de LeapMotor Mate v5.4.2 (AGPL-3.0): destino GPS, vidros, cortina, bancos, volante, espelhos e preparar carro. */
+    static final String CMD_DESTINATION = "180";
+    static final String CMD_WINDOWS = "230";
+    static final String CMD_SUNSHADE = "240";
+    static final String CMD_SEAT_HEAT = "301";
+    static final String CMD_STEERING_HEAT = "320";
+    static final String CMD_PREPARE_CAR = "360";
+    static final String CMD_SEAT_VENT = "370";
+    static final String CMD_MIRROR_HEAT = "440";
     /** Las únicas órdenes que se mandan. */
     static final List<String> COMMANDS = Collections.unmodifiableList(java.util.Arrays.asList(
-            CMD_LOCK, CMD_FIND, CMD_TRUNK, CMD_CLIMATE, CMD_CHARGE_CABLE, CMD_CHARGE_PLAN, CMD_BATTERY_HEAT));
+            CMD_LOCK, CMD_FIND, CMD_TRUNK, CMD_CLIMATE, CMD_CHARGE_CABLE, CMD_CHARGE_PLAN, CMD_BATTERY_HEAT,
+            CMD_DESTINATION, CMD_WINDOWS, CMD_SUNSHADE, CMD_SEAT_HEAT, CMD_STEERING_HEAT, CMD_PREPARE_CAR,
+            CMD_SEAT_VENT, CMD_MIRROR_HEAT));
 
     /** true si la ruta es una de las de lectura (el estado, con el modelo detrás: /status/get/c10). */
     static boolean allowed(String path) {

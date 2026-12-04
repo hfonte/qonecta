@@ -28,7 +28,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
  * NOTICE y el README, para quien no los lee. Desde el menú › App y tocando la versión en la pantalla principal.
  */
 final class About {
-    static final String AUTHOR = "CharlysEV";
+    static final String AUTHOR = "Hugo Fonte";
     static final String AUTHOR_URL = "https://github.com/CharlysEV";
     static final String REPO_URL = "https://github.com/CharlysEV/qonecta";
     /**

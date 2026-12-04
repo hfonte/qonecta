@@ -1,0 +1,484 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/hql_dashcam_root_scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#10171D">
+  <LinearLayout
+      android:id="@+id/hql_dashcam_content"
+      android:orientation="vertical"
+      android:padding="16dp"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content">
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/hql_dashcam_title"
+        android:textColor="#53D6C3"
+        android:textSize="25sp"
+        android:textStyle="bold"
+        android:letterSpacing="0.08" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/hql_dashcam_subtitle"
+        android:textColor="#ADBFC4"
+        android:textSize="13sp"
+        android:layout_marginBottom="12dp" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+      <Button
+          android:id="@+id/hql_dashcam_open_file"
+          style="@style/HqlDashcamAction"
+          android:layout_width="0dp"
+          android:layout_weight="1"
+          android:layout_height="wrap_content"
+          android:text="@string/hql_dashcam_open_file" />
+      <Button
+          android:id="@+id/hql_dashcam_open_folder"
+          style="@style/HqlDashcamButton"
+          android:layout_width="0dp"
+          android:layout_weight="1"
+          android:layout_height="wrap_content"
+          android:text="@string/hql_dashcam_open_folder" />
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="9dp">
+      <TextView
+          android:layout_width="0dp"
+          android:layout_weight="1"
+          android:layout_height="wrap_content"
+          android:text="@string/hql_dashcam_fps_label"
+          android:textSize="13sp"
+          android:textColor="#D4E3E5" />
+      <Spinner
+          android:id="@+id/hql_dashcam_fps_spinner"
+          android:layout_width="110dp"
+          android:layout_height="wrap_content" />
+    </LinearLayout>
+    <TextView
+        android:id="@+id/hql_dashcam_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/hql_dashcam_status_idle"
+        android:textColor="#B9CACF"
+        android:textSize="13sp"
+        android:padding="8dp" />
+    <ProgressBar
+        android:id="@+id/hql_dashcam_loading"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:visibility="gone"
+        android:indeterminate="true" />
+    <FrameLayout
+        android:id="@+id/hql_dashcam_video_panel"
+        android:layout_width="match_parent"
+        android:layout_height="252dp"
+        android:background="#050A0D"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="8dp">
+      <com.headqlink.link.DashcamVideoView
+          android:id="@+id/hql_dashcam_video"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent" />
+      <TextView
+          android:id="@+id/hql_dashcam_video_hint"
+          android:layout_width="match_parent"
+          android:layout_height="match_parent"
+          android:gravity="center"
+          android:text="@string/hql_dashcam_video_hint"
+          android:textColor="#718E98" />
+      <TextView
+          android:id="@+id/hql_dashcam_view_label"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_gravity="top|end"
+          android:text="@string/hql_dashcam_4cams"
+          android:background="#B210171D"
+          android:textColor="#FFFFFF"
+          android:padding="8dp"
+          android:textSize="12sp" />
+      <Button
+          android:id="@+id/hql_dashcam_fullscreen_btn"
+          style="@style/HqlDashcamAction"
+          android:layout_gravity="bottom|end"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_margin="7dp"
+          android:text="@string/hql_dashcam_fullscreen"
+          android:textSize="12sp" />
+      <LinearLayout
+          android:id="@+id/hql_dashcam_full_toolbar"
+          android:visibility="gone"
+          android:layout_gravity="top"
+          android:orientation="horizontal"
+          android:background="#C910171D"
+          android:padding="6dp"
+          android:gravity="center_vertical"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content">
+        <Button
+            android:id="@+id/hql_dashcam_full_exit"
+            style="@style/HqlDashcamAction"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/hql_dashcam_exit" />
+        <TextView
+            android:id="@+id/hql_dashcam_full_title"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="@string/hql_dashcam_4cams"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:textColor="#E3F9F5"
+            android:textSize="14sp"
+            android:paddingStart="10dp" />
+        <Button
+            android:id="@+id/hql_dashcam_full_flat"
+            style="@style/HqlDashcamButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="12sp"
+            android:text="@string/hql_dashcam_flat_no" />
+        <Button
+            android:id="@+id/hql_dashcam_full_fit"
+            style="@style/HqlDashcamButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="12sp"
+            android:text="@string/hql_dashcam_fit" />
+      </LinearLayout>
+      <LinearLayout
+          android:id="@+id/hql_dashcam_full_bottom"
+          android:visibility="gone"
+          android:layout_gravity="bottom"
+          android:orientation="vertical"
+          android:background="#CE10171D"
+          android:padding="5dp"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content">
+        <SeekBar
+            android:id="@+id/hql_dashcam_full_seek"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="1000" />
+        <LinearLayout
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+          <TextView
+              android:id="@+id/hql_dashcam_full_clock"
+              android:layout_width="0dp"
+              android:layout_weight="1"
+              android:layout_height="wrap_content"
+              android:text="00:00 / 00:00"
+              android:textColor="#FFFFFF"
+              android:textSize="12sp" />
+          <Button
+              android:id="@+id/hql_dashcam_full_play"
+              style="@style/HqlDashcamAction"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="@string/hql_dashcam_pause" />
+          <Button
+              android:id="@+id/hql_dashcam_full_speed"
+              style="@style/HqlDashcamButton"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="1×" />
+        </LinearLayout>
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+          <Button
+              android:id="@+id/hql_dashcam_full_all"
+              style="@style/HqlDashcamButton"
+              android:layout_width="0dp"
+              android:layout_weight="1"
+              android:layout_height="wrap_content"
+              android:text="@string/hql_dashcam_all"
+              android:textSize="12sp" />
+          <Button
+              android:id="@+id/hql_dashcam_full_front"
+              style="@style/HqlDashcamButton"
+              android:layout_width="0dp"
+              android:layout_weight="1"
+              android:layout_height="wrap_content"
+              android:text="@string/hql_dashcam_front"
+              android:textSize="12sp" />
+          <Button
+              android:id="@+id/hql_dashcam_full_back"
+              style="@style/HqlDashcamButton"
+              android:layout_width="0dp"
+              android:layout_weight="1"
+              android:layout_height="wrap_content"
+              android:text="@string/hql_dashcam_back"
+              android:textSize="12sp" />
+          <Button
+              android:id="@+id/hql_dashcam_full_right"
+              style="@style/HqlDashcamButton"
+              android:layout_width="0dp"
+              android:layout_weight="1"
+              android:layout_height="wrap_content"
+              android:text="@string/hql_dashcam_right"
+              android:textSize="12sp" />
+          <Button
+              android:id="@+id/hql_dashcam_full_left"
+              style="@style/HqlDashcamButton"
+              android:layout_width="0dp"
+              android:layout_weight="1"
+              android:layout_height="wrap_content"
+              android:text="@string/hql_dashcam_left"
+              android:textSize="12sp" />
+        </LinearLayout>
+      </LinearLayout>
+    </FrameLayout>
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+      <LinearLayout
+          android:orientation="horizontal"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content">
+        <Button
+            android:id="@+id/hql_dashcam_all"
+            style="@style/HqlDashcamAction"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="@string/hql_dashcam_all" />
+        <Button
+            android:id="@+id/hql_dashcam_front"
+            style="@style/HqlDashcamButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="@string/hql_dashcam_front" />
+        <Button
+            android:id="@+id/hql_dashcam_back"
+            style="@style/HqlDashcamButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="@string/hql_dashcam_back" />
+      </LinearLayout>
+      <LinearLayout
+          android:orientation="horizontal"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content">
+        <Button
+            android:id="@+id/hql_dashcam_right"
+            style="@style/HqlDashcamButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="@string/hql_dashcam_right" />
+        <Button
+            android:id="@+id/hql_dashcam_left"
+            style="@style/HqlDashcamButton"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="@string/hql_dashcam_left" />
+      </LinearLayout>
+    </LinearLayout>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/hql_dashcam_quad_hint"
+        android:textColor="#8299A3"
+        android:textSize="11sp"
+        android:paddingStart="5dp"
+        android:layout_marginBottom="6dp" />
+    <LinearLayout
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+      <Button
+          android:id="@+id/hql_dashcam_planar_btn"
+          style="@style/HqlDashcamAction"
+          android:layout_width="0dp"
+          android:layout_weight="1"
+          android:layout_height="wrap_content"
+          android:text="@string/hql_dashcam_planar_no" />
+      <TextView
+          android:layout_width="0dp"
+          android:layout_weight="1"
+          android:layout_height="wrap_content"
+          android:text="@string/hql_dashcam_fisheye_corr"
+          android:textColor="#D4E3E5"
+          android:textSize="12sp"
+          android:paddingStart="8dp" />
+      <TextView
+          android:id="@+id/hql_dashcam_planar_value"
+          android:layout_width="45dp"
+          android:layout_height="wrap_content"
+          android:text="65%"
+          android:textColor="#53D6C3"
+          android:textSize="13sp" />
+    </LinearLayout>
+    <SeekBar
+        android:id="@+id/hql_dashcam_planar_strength"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:max="100"
+        android:progress="65" />
+    <LinearLayout
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+      <TextView
+          android:layout_width="0dp"
+          android:layout_weight="1"
+          android:layout_height="wrap_content"
+          android:text="@string/hql_dashcam_zoom_label"
+          android:textColor="#D4E3E5"
+          android:textSize="12sp" />
+      <TextView
+          android:id="@+id/hql_dashcam_zoom_value"
+          android:layout_width="56dp"
+          android:layout_height="wrap_content"
+          android:text="120%"
+          android:textColor="#53D6C3"
+          android:textSize="13sp" />
+    </LinearLayout>
+    <SeekBar
+        android:id="@+id/hql_dashcam_zoom_strength"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:max="80"
+        android:progress="20" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/hql_dashcam_planar_note"
+        android:textColor="#8299A3"
+        android:textSize="11sp"
+        android:paddingStart="5dp"
+        android:layout_marginBottom="6dp" />
+    <SeekBar
+        android:id="@+id/hql_dashcam_seek"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:max="1000" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+      <TextView
+          android:id="@+id/hql_dashcam_clock"
+          android:layout_width="0dp"
+          android:layout_weight="1"
+          android:layout_height="wrap_content"
+          android:text="00:00 / 00:00"
+          android:textColor="#CEDBDD" />
+      <Button
+          android:id="@+id/hql_dashcam_play_pause"
+          style="@style/HqlDashcamAction"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:text="@string/hql_dashcam_play" />
+      <Button
+          android:id="@+id/hql_dashcam_speed"
+          style="@style/HqlDashcamButton"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:text="1×" />
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+      <Button
+          android:id="@+id/hql_dashcam_screenshot"
+          style="@style/HqlDashcamButton"
+          android:layout_width="0dp"
+          android:layout_weight="1"
+          android:layout_height="wrap_content"
+          android:text="@string/hql_dashcam_screenshot" />
+      <Button
+          android:id="@+id/hql_dashcam_export"
+          style="@style/HqlDashcamButton"
+          android:layout_width="0dp"
+          android:layout_weight="1"
+          android:layout_height="wrap_content"
+          android:text="@string/hql_dashcam_export" />
+    </LinearLayout>
+    <LinearLayout
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp">
+      <TextView
+          android:layout_width="0dp"
+          android:layout_weight="1"
+          android:layout_height="wrap_content"
+          android:text="@string/hql_dashcam_recordings"
+          android:textColor="#53D6C3"
+          android:textStyle="bold"
+          android:textSize="14sp" />
+      <Button
+          android:id="@+id/hql_dashcam_refresh"
+          style="@style/HqlDashcamButton"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:text="@string/hql_dashcam_refresh"
+          android:textSize="12sp" />
+    </LinearLayout>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/hql_dashcam_folder_note"
+        android:textColor="#A2B4BA"
+        android:textSize="12sp" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+      <Button
+          android:id="@+id/hql_dashcam_prev_clip"
+          style="@style/HqlDashcamButton"
+          android:layout_width="0dp"
+          android:layout_weight="1"
+          android:layout_height="wrap_content"
+          android:text="@string/hql_dashcam_prev" />
+      <Button
+          android:id="@+id/hql_dashcam_next_clip"
+          style="@style/HqlDashcamButton"
+          android:layout_width="0dp"
+          android:layout_weight="1"
+          android:layout_height="wrap_content"
+          android:text="@string/hql_dashcam_next" />
+    </LinearLayout>
+    <ListView
+        android:id="@+id/hql_dashcam_file_list"
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:background="@drawable/hql_dashcam_panel"
+        android:divider="#2A3840"
+        android:dividerHeight="1dp" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:textSize="12sp"
+        android:textColor="#8FA3AB"
+        android:text="@string/hql_dashcam_privacy" />
+  </LinearLayout>
+</ScrollView>
