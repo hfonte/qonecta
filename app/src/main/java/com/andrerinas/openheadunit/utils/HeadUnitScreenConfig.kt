@@ -34,7 +34,6 @@ object HeadUnitScreenConfig {
     private var isPortraitScaled: Boolean = false
     private var isInitialized: Boolean = false
     private var lastSettingsHash: Int = 0
-    private var lastExternalCanvas: android.util.Size? = null
 
     // How the negotiated video is fitted into the panel (FILL/CONTAIN/COVER, see Settings.VideoFitMode).
     private var videoFitMode: Settings.VideoFitMode = Settings.VideoFitMode.FILL
@@ -245,15 +244,14 @@ object HeadUnitScreenConfig {
         // Nothing the anchor depends on has moved, so a repeat call must not undo a measurement
         // taken since. This used to compare the anchor with the raw display, which outside an
         // immersive mode can never match, so every scale update reset it.
-        val extChanged = lastExternalCanvas != externalCanvas
-        if (isInitialized && !extChanged && realScreenWidthPx == anchorW && realScreenHeightPx == anchorH &&
+        if (isInitialized && realScreenWidthPx == anchorW && realScreenHeightPx == anchorH &&
             lastSettingsHash == currentHash) {
             return
         }
 
-        // If settings or external car canvas changed, unlock resolution before recalculating
-        if (isInitialized && (extChanged || (lastSettingsHash != 0 && lastSettingsHash != currentHash))) {
-            AppLog.i("[UI_DEBUG] HeadUnitScreenConfig: Settings or externalCanvas changed ($lastSettingsHash -> $currentHash, ext=$externalCanvas). Unlocking resolution.")
+        // If settings changed (e.g. orientation swap), unlock resolution before recalculating
+        if (isInitialized && lastSettingsHash != 0 && lastSettingsHash != currentHash) {
+            AppLog.i("[UI_DEBUG] HeadUnitScreenConfig: Settings changed ($lastSettingsHash -> $currentHash). Unlocking resolution.")
             unlockResolution()
         }
 
@@ -479,7 +477,6 @@ object HeadUnitScreenConfig {
         )
         screenWidthPx = canvas.width
         screenHeightPx = canvas.height
-        lastExternalCanvas = externalCanvas
         externalCanvas?.let {
             realScreenWidthPx = it.width
             realScreenHeightPx = it.height

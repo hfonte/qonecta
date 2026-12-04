@@ -28,10 +28,6 @@ import java.util.Locale;
 public final class CarControlActivity extends AppCompatActivity {
     static final String EXTRA_WHAT = "what";
     static final String VOICE = "voice";
-    static final String EXTRA_DEST_NAME = "dest_name";
-    static final String EXTRA_DEST_ADDRESS = "dest_address";
-    static final String EXTRA_DEST_LAT = "dest_lat";
-    static final String EXTRA_DEST_LON = "dest_lon";
     /** «Abrir» del aviso «He cerrado el coche al alejarte» (AutoLockJob): vale aunque las órdenes del widget estén apagadas. */
     static final String EXTRA_AUTO_LOCK = "auto_lock";
     private static final int REQ_SPEECH = 1;
@@ -85,35 +81,6 @@ public final class CarControlActivity extends AppCompatActivity {
             listen();
             return;
         }
-        if ("destination".equals(what)) {
-            double lat = getIntent().getDoubleExtra(EXTRA_DEST_LAT, Double.NaN);
-            double lon = getIntent().getDoubleExtra(EXTRA_DEST_LON, Double.NaN);
-            if (Double.isNaN(lat) || Double.isNaN(lon)) {
-                finish();
-                return;
-            }
-            send(CarCommand.destination(
-                    getIntent().getStringExtra(EXTRA_DEST_NAME),
-                    getIntent().getStringExtra(EXTRA_DEST_ADDRESS),
-                    lat, lon));
-            return;
-        }
-        if ("windows".equals(what)) {
-            windowsDialog();
-            return;
-        }
-        if ("sunshade".equals(what)) {
-            sunshadeDialog();
-            return;
-        }
-        if ("comfort".equals(what)) {
-            comfortDialog();
-            return;
-        }
-        if ("prepare".equals(what)) {
-            prepareDialog();
-            return;
-        }
         CarCommand c = CarCommand.fromButton(what);
         if (c == null) {
             finish();
@@ -141,159 +108,6 @@ public final class CarControlActivity extends AppCompatActivity {
         b.setNeutralButton(other.label(), (d, w) -> send(other));
         b.setNegativeButton(android.R.string.cancel, (d, w) -> finish());
         show(b);
-    }
-
-    private void windowsDialog() {
-        CharSequence[] items = {
-                Str.get(R.string.hql_cc_windows_close),
-                Str.get(R.string.hql_cc_windows_vent),
-                Str.get(R.string.hql_cc_windows_open)
-        };
-        CarCommand.Kind[] kinds = {
-                CarCommand.Kind.WINDOWS_CLOSE,
-                CarCommand.Kind.WINDOWS_VENT,
-                CarCommand.Kind.WINDOWS_OPEN
-        };
-        show(new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.hql_cc_windows_title)
-                .setItems(items, (d, which) -> confirmAndSend(new CarCommand(kinds[which])))
-                .setNegativeButton(android.R.string.cancel, (d, w) -> finish()));
-    }
-
-    private void sunshadeDialog() {
-        show(new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.hql_cc_sunshade_title)
-                .setPositiveButton(R.string.hql_cc_sunshade_open, (d, w) -> send(new CarCommand(CarCommand.Kind.SUNSHADE_OPEN)))
-                .setNeutralButton(R.string.hql_cc_sunshade_close, (d, w) -> send(new CarCommand(CarCommand.Kind.SUNSHADE_CLOSE)))
-                .setNegativeButton(android.R.string.cancel, (d, w) -> finish()));
-    }
-
-    private void prepareDialog() {
-        int defT = savedTemp();
-        CharSequence[] items = {
-                Str.get(R.string.hql_cc_prepare_winter),
-                Str.get(R.string.hql_cc_prepare_summer),
-                Str.get(R.string.hql_cc_prepare_auto, defT)
-        };
-        show(new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.hql_cc_prepare_title)
-                .setItems(items, (d, which) -> {
-                    CarCommand cmd = which == 0 ? CarCommand.prepare(23, CarCommand.Mode.HEAT)
-                            : which == 1 ? CarCommand.prepare(20, CarCommand.Mode.COLD)
-                            : CarCommand.prepare(defT, CarCommand.Mode.AUTO);
-                    send(cmd);
-                })
-                .setNegativeButton(android.R.string.cancel, (d, w) -> finish()));
-    }
-
-    private void comfortDialog() {
-        android.content.Context c = this;
-        float dp = getResources().getDisplayMetrics().density;
-        android.widget.LinearLayout box = new android.widget.LinearLayout(c);
-        box.setOrientation(android.widget.LinearLayout.VERTICAL);
-        box.setPadding(Math.round(20 * dp), Math.round(8 * dp), Math.round(20 * dp), 0);
-
-        boolean[] driver = {true};
-        boolean[] heat = {true};
-        int[] level = {2};
-
-        com.google.android.material.button.MaterialButtonToggleGroup seats =
-                new com.google.android.material.button.MaterialButtonToggleGroup(c);
-        seats.setSingleSelection(true);
-        seats.setSelectionRequired(true);
-        int[] seatLabels = {R.string.hql_cc_seat_driver, R.string.hql_cc_seat_passenger};
-        for (int i = 0; i < 2; i++) {
-            com.google.android.material.button.MaterialButton b = new com.google.android.material.button.MaterialButton(
-                    c, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
-            b.setId(android.view.View.generateViewId());
-            b.setText(seatLabels[i]);
-            boolean isDriver = (i == 0);
-            seats.addView(b, new android.widget.LinearLayout.LayoutParams(0, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            if (isDriver) seats.check(b.getId());
-            b.addOnCheckedChangeListener((btn, on) -> {
-                if (on) driver[0] = isDriver;
-            });
-        }
-        box.addView(seats, new android.widget.LinearLayout.LayoutParams(
-                android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        com.google.android.material.button.MaterialButtonToggleGroup fnGroup =
-                new com.google.android.material.button.MaterialButtonToggleGroup(c);
-        fnGroup.setSingleSelection(true);
-        fnGroup.setSelectionRequired(true);
-        int[] fnLabels = {R.string.hql_cc_seat_heat_mode, R.string.hql_cc_seat_vent_mode};
-        for (int i = 0; i < 2; i++) {
-            com.google.android.material.button.MaterialButton b = new com.google.android.material.button.MaterialButton(
-                    c, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
-            b.setId(android.view.View.generateViewId());
-            b.setText(fnLabels[i]);
-            boolean isHeat = (i == 0);
-            fnGroup.addView(b, new android.widget.LinearLayout.LayoutParams(0, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            if (isHeat) fnGroup.check(b.getId());
-            b.addOnCheckedChangeListener((btn, on) -> {
-                if (on) heat[0] = isHeat;
-            });
-        }
-        android.widget.LinearLayout.LayoutParams flp = new android.widget.LinearLayout.LayoutParams(
-                android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
-        flp.topMargin = Math.round(8 * dp);
-        box.addView(fnGroup, flp);
-
-        com.google.android.material.button.MaterialButtonToggleGroup lvGroup =
-                new com.google.android.material.button.MaterialButtonToggleGroup(c);
-        lvGroup.setSingleSelection(true);
-        lvGroup.setSelectionRequired(true);
-        String[] lvTexts = {Str.get(R.string.hql_cc_seat_off), "1", "2", "3"};
-        for (int i = 0; i < 4; i++) {
-            com.google.android.material.button.MaterialButton b = new com.google.android.material.button.MaterialButton(
-                    c, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
-            b.setId(android.view.View.generateViewId());
-            b.setText(lvTexts[i]);
-            int lv = i;
-            lvGroup.addView(b, new android.widget.LinearLayout.LayoutParams(0, android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            if (lv == level[0]) lvGroup.check(b.getId());
-            b.addOnCheckedChangeListener((btn, on) -> {
-                if (on) level[0] = lv;
-            });
-        }
-        android.widget.LinearLayout.LayoutParams llp = new android.widget.LinearLayout.LayoutParams(
-                android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
-        llp.topMargin = Math.round(8 * dp);
-        box.addView(lvGroup, llp);
-
-        int[] quickLabels = {
-                R.string.hql_cc_wheel_on, R.string.hql_cc_wheel_off,
-                R.string.hql_cc_mirror_on, R.string.hql_cc_mirror_off
-        };
-        CarCommand.Kind[] quickKinds = {
-                CarCommand.Kind.STEERING_HEAT_ON, CarCommand.Kind.STEERING_HEAT_OFF,
-                CarCommand.Kind.MIRROR_HEAT_ON, CarCommand.Kind.MIRROR_HEAT_OFF
-        };
-        android.widget.GridLayout extras = new android.widget.GridLayout(c);
-        extras.setColumnCount(2);
-        for (int i = 0; i < 4; i++) {
-            com.google.android.material.button.MaterialButton qb = new com.google.android.material.button.MaterialButton(
-                    c, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
-            qb.setText(quickLabels[i]);
-            qb.setTextSize(11);
-            CarCommand.Kind k = quickKinds[i];
-            qb.setOnClickListener(v -> send(new CarCommand(k)));
-            android.widget.GridLayout.LayoutParams glp = new android.widget.GridLayout.LayoutParams();
-            glp.width = 0;
-            glp.columnSpec = android.widget.GridLayout.spec(i % 2, 1f);
-            glp.setMargins(Math.round(3 * dp), Math.round(4 * dp), Math.round(3 * dp), 0);
-            extras.addView(qb, glp);
-        }
-        android.widget.LinearLayout.LayoutParams elp = new android.widget.LinearLayout.LayoutParams(
-                android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
-        elp.topMargin = Math.round(10 * dp);
-        box.addView(extras, elp);
-
-        show(new MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.hql_cc_comfort_title)
-                .setView(box)
-                .setPositiveButton(R.string.hql_cc_seat_apply, (d, w) -> send(CarCommand.seat(heat[0], driver[0], level[0])))
-                .setNegativeButton(android.R.string.cancel, (d, w) -> finish()));
     }
 
     /** Config: la última temperatura y el modo del clima. */
@@ -519,11 +333,9 @@ public final class CarControlActivity extends AppCompatActivity {
             return;
         }
         boolean cable = c.kind == CarCommand.Kind.CABLE_UNLOCK;
-        boolean win = c.kind == CarCommand.Kind.WINDOWS_OPEN || c.kind == CarCommand.Kind.WINDOWS_VENT;
         MaterialAlertDialogBuilder b = new MaterialAlertDialogBuilder(this)
                 .setTitle(c.kind == CarCommand.Kind.UNLOCK ? R.string.hql_cc_confirm_unlock
-                        : cable ? R.string.hql_cc_confirm_cable
-                        : win ? R.string.hql_cc_confirm_windows : R.string.hql_cc_confirm_trunk)
+                        : cable ? R.string.hql_cc_confirm_cable : R.string.hql_cc_confirm_trunk)
                 .setPositiveButton(cable ? R.string.hql_cc_cable_unlock : R.string.hql_cc_confirm_yes, (d, w) -> send(c))
                 .setNegativeButton(android.R.string.cancel, (d, w) -> finish());
         if (cable) b.setMessage(R.string.hql_cc_confirm_cable_text);
@@ -538,8 +350,7 @@ public final class CarControlActivity extends AppCompatActivity {
             try {
                 good = CarOrders.send(this, c);
                 result = Str.get(good ? R.string.hql_cc_done : R.string.hql_cc_sent, c.label());
-                if (c.kind == CarCommand.Kind.CLIMATE_ON || c.kind == CarCommand.Kind.CLIMATE_OFF
-                        || c.kind == CarCommand.Kind.DEFROST || c.kind == CarCommand.Kind.PREPARE_CAR) {
+                if (c.kind == CarCommand.Kind.CLIMATE_ON || c.kind == CarCommand.Kind.CLIMATE_OFF || c.kind == CarCommand.Kind.DEFROST) {
                     CarOrders.noteClimate(this, c);
                 }
             } catch (Exception e) {
