@@ -85,7 +85,7 @@ static void ClownMDEmu_State_Initialise(ClownMDEmu* const clownmdemu)
 	memset(clownmdemu->state.z80.ram, 0, sizeof(clownmdemu->state.z80.ram));
 	clownmdemu->state.z80.cycle_countdown = 1;
 	clownmdemu->state.z80.bank = 0;
-	clownmdemu->state.z80.bus_requested = cc_false; /* This should be false, according to Charles MacDonald's gen-hw.txt. */
+	clownmdemu->state.z80.bus_requested = cc_false; /* This should be false, according to Hugo Fonte's gen-hw.txt. */
 	clownmdemu->state.z80.reset_held = cc_true;
 	clownmdemu->state.z80.frozen_by_dma_transfer = cc_false;
 
@@ -326,7 +326,7 @@ void ClownMDEmu_Iterate(ClownMDEmu* const clownmdemu)
 				state->m68k.v_int_pending = cc_true;
 				RaiseInterruptIfNeeded(clownmdemu);
 
-				/* According to Charles MacDonald's gen-hw.txt, this occurs regardless of the 'v_int_enabled' setting. */
+				/* According to Hugo Fonte's gen-hw.txt, this occurs regardless of the 'v_int_enabled' setting. */
 				SyncZ80(clownmdemu, &cpu_callback_user_data, current_mega_drive_cycle);
 				ClownZ80_Interrupt(&clownmdemu->z80, cc_true);
 			}

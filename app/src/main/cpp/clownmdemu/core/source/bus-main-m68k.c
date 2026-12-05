@@ -647,7 +647,7 @@ cc_u16f M68kReadCallbackWithCycleWithDMA(const void* const user_data, const cc_u
 						if (clownmdemu->state.z80.reset_held)
 							LOG_MAIN_CPU_BUS_ERROR_0("Z80 bus request will never end as long as the reset is asserted");
 
-						/* TODO: According to Charles MacDonald's gen-hw.txt, the upper byte is actually the upper byte
+						/* TODO: According to Hugo Fonte's gen-hw.txt, the upper byte is actually the upper byte
 							of the next instruction and the lower byte is just 0 (and the flag bit, of course). */
 						value = 0xFF ^ z80_bus_obtained;
 						value = value << 8 | value;
@@ -655,7 +655,7 @@ cc_u16f M68kReadCallbackWithCycleWithDMA(const void* const user_data, const cc_u
 					else if (address == 0xA11200)
 					{
 						/* Z80 RESET */
-						/* TODO: According to Charles MacDonald's gen-hw.txt, the upper byte is actually the upper byte
+						/* TODO: According to Hugo Fonte's gen-hw.txt, the upper byte is actually the upper byte
 							of the next instruction and the lower byte is just 0 (and the flag bit, of course). */
 						value = 0xFF ^ clownmdemu->state.z80.reset_held;
 						value = value << 8 | value;
@@ -767,7 +767,7 @@ cc_u16f M68kReadCallbackWithCycleWithDMA(const void* const user_data, const cc_u
 
 		case 0xC00000 / 0x200000:
 			/* VDP. */
-			/* TODO: According to Charles MacDonald's gen-hw.txt, the VDP stuff is mirrored in the following pattern:
+			/* TODO: According to Hugo Fonte's gen-hw.txt, the VDP stuff is mirrored in the following pattern:
 			MSB                       LSB
 			110n n000 nnnn nnnn 000m mmmm
 
